@@ -1,0 +1,18 @@
+{
+  "name": "schoolbox-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SchoolBox school reviews, teacher salaries, interview insights, anonymous contributions, and privacy-first analytics backed by Supabase and Vercel/Netlify Serverless Functions.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.49.4"
+  },
+  "scripts": {
+    "dev": "npx vercel dev",
+    "dev:netlify": "npx netlify-cli dev",
+    "test:backend": "node tests/verify-backend.mjs"
+  }
+}

@@ -1,0 +1,23 @@
+# Local environment variables & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Dependencies & Netlify local state
+node_modules/
+.netlify/
+dist/
+coverage/
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local private database exports / backups
+*.csv
+*.dump
+*.backup
+schoolbox-data*.json

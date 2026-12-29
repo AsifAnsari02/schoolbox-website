@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchoolBox — Privacy Notice</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-lg font-extrabold tracking-tight">School<span class="text-emerald-600">Box</span></a>
+      <a href="index.html" class="text-xs font-semibold text-emerald-700 hover:underline">← Back to Directory</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed shadow-sm">
+      <div class="space-y-1 border-b border-slate-100 pb-4">
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">Draft — Operator Legal Review Required Before Launch</span>
+        <h1 class="text-2xl font-extrabold text-slate-900 pt-2">Privacy Notice</h1>
+        <p class="text-xs text-slate-500">Plain-language summary of how SchoolBox collects, protects, and limits data. Full policy: <code>PRIVACY_POLICY.md</code>.</p>
+      </div>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">1. What We Collect</h2>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Voluntary Anonymous Contributions:</strong> School reviews, salary bands, interview experiences, missing-school suggestions, and content reports that you choose to submit.</li>
+          <li><strong>Operational Visit &amp; Presence Counters:</strong> An aggregate total visit counter (one count per 30-minute session window) and an approximate active-visitor count powered by ephemeral real-time presence.</li>
+          <li><strong>Optional Privacy-First Analytics (Consent-Based):</strong> Only if you click <em>Allow Analytics</em> (and your browser does not send Do Not Track), we record non-identifying events such as page views, school profile views, form opens/submissions, coarse device/browser category, sanitized path, optional referrer domain, and a rotating random session identifier.</li>
+          <li><strong>Abuse-Prevention Tokens:</strong> Server-salted HMAC hashes stored temporarily to enforce rate limits, prevent duplicate rapid submissions, and deduplicate helpful votes.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">2. What We Deliberately Do Not Collect</h2>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>No reviewer accounts, names, emails, phone numbers, or social profiles.</li>
+          <li>No raw IP addresses stored in the application database or analytics tables.</li>
+          <li>No invasive device fingerprinting, cross-site tracking, ad trackers, or sale of visitor data.</li>
+          <li>No precise geolocation.</li>
+          <li>No review text, form contents, or raw search query text in analytics events.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">3. Honest Limitations of Anonymity</h2>
+        <p>While SchoolBox does not ask for or publish your identity, <strong>no public website can promise absolute anonymity</strong>. Infrastructure providers (Netlify hosting and Supabase database/realtime services, plus Cloudflare Turnstile if enabled) may process IP addresses and request metadata inside standard server, CDN, and security logs. Please avoid typing your own name, phone number, or uniquely identifying incidents into review prose.</p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">4. Retention &amp; Removal Requests</h2>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Rate-limit buckets expire automatically within minutes/hours; pseudonymous submission hashes are cleared after <strong>30 days</strong> via retention cleanup.</li>
+          <li>Raw analytics events are retained for up to <strong>365 days</strong>; daily aggregates contain no identifiers.</li>
+          <li>To request removal of a contribution or ask privacy questions, use the <strong>Report</strong> button on any review/interview card or contact the operator at <code id="privacyEmailText">privacy@example.com</code> (placeholder — update via <code>PRIVACY_CONTACT_EMAIL</code>).</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">5. Regulatory Note</h2>
+        <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          This notice is a plain-language operational template, not a legal compliance certification. Before public launch, the site operator should review it with qualified counsel against applicable Indian privacy requirements, including the <strong>Digital Personal Data Protection (DPDP) Act</strong> and rules in force at launch.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const cfg = await window.SchoolBoxConfig.loadPublicConfig();
+        if (cfg && cfg.privacyContact) {
+          document.getElementById('privacyEmailText').textContent = cfg.privacyContact;
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
